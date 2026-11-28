@@ -1,0 +1,78 @@
+/* Phantom Thieves design system - tokens + components. Design canvas: 1440x900. */
+@font-face{font-family:'P5 Menu';src:url(../fonts/Persona5MenuFontPrototype-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'P5 Hatty';src:url(../fonts/p5hatty-1.ttf) format('truetype');font-display:swap}
+:root{
+  --red:#FF0000; --red-dark:#E00000; --maroon:#840301; --black:#000; --ink:#111;
+  --white:#FFF; --grey:#6B6C74; --ui-grey:#D9D9D9; --yellow:#FFE926; --pink-btn:#F28B8B;
+  --font-display:'P5 Menu','Rubik Mono One',Impact,sans-serif; /* ransom-note lettering is built into this font */
+  --font-body:'P5 Hatty','Arial Black',system-ui,sans-serif; /* everything that is not a title */
+  --slant:-4deg;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:400}
+.stage{position:relative;width:100%;min-height:100vh;overflow:hidden}
+
+/* ---- titles: Persona 5 Menu font. The cut-out look is in the glyphs; we add a white tile fill + black halo ---- */
+/* Markup: <h1 data-ransom>Meet the crew</h1>  (scripts/ransom.js wraps it). Variants: data-ransom="red" (red on black), "redhalo" (white tile, red halo) */
+.p5{position:relative;display:inline-block;isolation:isolate;font-family:var(--font-display);font-weight:400;color:var(--ink-c,#000);
+  letter-spacing:.05em;word-spacing:.12em;line-height:1.25}
+.p5::before,.p5::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.p5::before{z-index:-2;color:var(--halo,#000);-webkit-text-stroke:.5em var(--halo,#000)}   /* outer halo */
+.p5::after{z-index:-1;color:var(--fill,#fff);-webkit-text-stroke:.2em var(--fill,#fff)}    /* tile fill */
+.p5-red{--halo:var(--red);--fill:#000;--ink-c:var(--red)}
+.p5-redhalo{--halo:var(--red)}
+.btn .p5::before{display:none}   /* no halo inside buttons */
+[data-ransom]{font-size:clamp(28px,5vw,72px)}
+/* The Menu font has NO $ & @ * + / curly-apostrophe etc. - keep those out of titles (use straight ' only). */
+
+/* ---- slanted slabs: diagonal splits between regions ---- */
+.slash-left {clip-path:polygon(0 0,62% 0,52% 100%,0 100%)}
+.slash-right{clip-path:polygon(62% 0,100% 0,100% 100%,52% 100%)}
+.tear{filter:url(#rough)} /* optional: add <svg><filter id="rough"><feTurbulence baseFrequency=".04" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter></svg> */
+.slab-white{background:#fff;border-left:.5rem solid #fff}
+
+/* ---- buttons: white parallelogram, red shadow slab shifts in on hover ---- */
+.btn{position:relative;display:inline-block;padding:.7em 2.2em;color:#000;background:#fff;border:0;cursor:pointer;
+  clip-path:polygon(4% 0,100% 6%,96% 100%,0 94%);font:inherit;font-size:1.4rem;text-transform:none;isolation:isolate;
+  transition:transform .15s}
+.btn::after{display:none}
+.btn:hover{transform:translate(-4px,-4px)}
+/* clip-path hides the shadow; use the wrapper variant so the red slab can poke out: */
+.btn-wrap{position:relative;display:inline-block}
+.btn-wrap::before{content:"";position:absolute;inset:0;background:var(--red);clip-path:polygon(6% 6%,102% 8%,98% 104%,2% 100%);opacity:0;transform:translate(0,0);transition:.15s}
+.btn-wrap:hover::before,.btn-wrap:active::before{opacity:1;transform:translate(12px,10px)}
+.btn-wrap .btn{clip-path:polygon(4% 0,100% 6%,96% 100%,0 94%)}
+.btn-wrap .btn::after{display:none}
+.btn-wrap:hover .btn{transform:translate(-3px,-3px)}
+.btn-small{font-size:1rem;padding:.5em 1.4em;background:var(--ui-grey)}
+.btn-chip{background:#C94A4A;color:#000;border-radius:8px;clip-path:none;padding:.4em 1em} /* top-right "Sing In" chip */
+
+/* ---- inputs: slanted grey parallelograms ---- */
+.field{display:block;width:100%;height:72px;background:var(--ui-grey);border:0;color:#000;font:inherit;padding:0 1.2rem;
+  clip-path:polygon(0 8%,100% 0,94% 100%,2% 88%)}
+.field:focus{outline:none;background:#fff}
+.label{display:block;font-size:1.5rem;margin:1.2rem 0 .3rem;text-shadow:0 0 0 #fff}
+
+/* ---- nav ---- */
+.topbar{position:fixed;inset:0 0 auto 0;height:76px;background:#000;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 1rem}
+.topbar .logo{position:absolute;left:50%;transform:translateX(-50%);height:44px}
+.topbar img.icon{height:52px;cursor:pointer}
+.burger{background:none;border:0;padding:0;cursor:pointer}.burger img{height:46px;display:block}
+
+/* ---- cards: big rounded corners, white or black w/ white stroke, stacked/offset ---- */
+.card-white{background:#fff;color:#000;border-radius:28px;text-align:center;padding:1rem}
+.card-black{background:#000;border:3px solid #fff;border-radius:44px}
+.card-back{transform:scale(.97) translateX(0)}  /* a second card peeks out behind the main one */
+
+/* ---- cosmetic stars / decorative ---- */
+.star{position:absolute;pointer-events:none;user-select:none}
+.pop-out{position:absolute;z-index:5}  /* art that deliberately breaks out of its container */
+
+/* ---- cookie bar ---- */
+.cookie{position:fixed;left:3.5%;right:3.5%;bottom:28px;background:#DBDBDB;color:#000;border-radius:28px;display:flex;
+  align-items:center;gap:1rem;padding:.9rem 1.6rem;z-index:60}
+.cookie .allow{margin-left:auto;background:var(--pink-btn);border-radius:20px;border:0;padding:.4em 1.2em;font:inherit;color:#000}
+.cookie .manage{background:none;border:0;font:inherit;color:#000;margin-left:3rem}
+
+/* ---- confetti pattern (sign-in page left side) ---- */
+.confetti{background-color:var(--maroon);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23FFE926'%3E%3Ccircle cx='40' cy='45' r='20'/%3E%3Cpath d='M150 25l45 10-30 35z'/%3E%3Cpath d='M210 150l30 12-8 35-35-8z'/%3E%3Cpath d='M70 140l35 8-4 32-33-6z'/%3E%3Ccircle cx='190' cy='225' r='18'/%3E%3Cpath d='M20 215l40 14-22 22z'/%3E%3Crect x='95' y='85' width='46' height='5' transform='rotate(-14 95 85)'/%3E%3Crect x='150' y='200' width='42' height='5' transform='rotate(-8 150 200)'/%3E%3C/g%3E%3C/svg%3E");background-size:260px 260px}
