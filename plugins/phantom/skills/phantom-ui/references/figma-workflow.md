@@ -2,7 +2,7 @@
 
 Use this with the Figma MCP tools. Load the Figma `figma-use` skill before every `use_figma` call, add `figma-add-prototyping` for prototype work, and `figma-generate-diagram` before `generate_diagram`. Call `create_session` once with the file key and reuse the session id.
 
-Before building, read the brief and the FigJam flowchart (`references/idea-to-flow.md`). Screens, codes, labels and transitions come from there.
+Before building, read `features/<feature>/brief.md` and the FigJam flowchart linked in it (`get_figjam`), both made by the `idea-to-flow` skill. Screens, codes, labels and transitions come from there.
 
 ## 1. Generate the screens
 1. Write each screen with `scripts/figma/` (see its README). Use real `<img>` tags for art and real text for labels so each becomes its own layer.

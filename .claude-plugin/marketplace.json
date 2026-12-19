@@ -1,0 +1,14 @@
+{
+  "name": "konariren-phantom",
+  "description": "Phantom Thieves design plugin by konariren",
+  "owner": {
+    "name": "konariren"
+  },
+  "plugins": [
+    {
+      "name": "phantom",
+      "source": "./plugins/phantom",
+      "description": "From idea to Figma screens in the Phantom Thieves style: product-brainstorming, grilling, idea-to-flow and the phantom-ui design skill"
+    }
+  ]
+}

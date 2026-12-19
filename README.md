@@ -1,22 +1,59 @@
-# phantom-ui
+# phantom — from idea to layout in the Phantom Thieves style
 
-A Claude skill for a bold, punk-collage "Phantom Thieves" design style, plus the workflow that takes a product idea to finished Figma screens.
+A Claude Code plugin with four skills that take a feature idea to Figma screens for mobile and web, in a bold, punk-collage "Phantom Thieves" design style.
 
-## What's inside
+```
+idea → product-brainstorming → grilling → idea-to-flow → brief + FigJam flowchart → phantom-ui → mobile and web in Figma
+```
 
-| Path | What it is |
-|---|---|
-| `SKILL.md` | The skill itself: tokens, typography, layout rules, mobile rules, the idea-to-screens pipeline, gotchas |
-| `assets/` | Fonts, logo, stars, icons, 13 character poses, 9 party portraits, product images, CSS/JS, Figma helper images |
-| `references/` | Original designs and example screenshots, layout notes, the screen catalogue, brief template, idea-to-flow and Figma workflow guides |
-| `references/bundled-skills/` | `product-brainstorming` (Anthropic, Apache 2.0) and `grilling` (Matt Pocock, MIT), unchanged, each with its licence |
-| `scripts/` | Ransom-title script, PDF/PNG and SVG exporters, and `scripts/figma/` screen generators for the Figma MCP |
+## Install
 
-## Using it
+```
+/plugin install phantom --marketplace konariren/phantom-ui
+```
 
-- **Claude app:** zip this folder (with `SKILL.md` at the top of the folder) and add it as a skill.
-- **Claude Code:** put the folder in `~/.claude/skills/phantom-ui/` or in a plugin's `skills/` folder.
+Or in two steps:
+
+```
+/plugin marketplace add konariren/phantom-ui
+/plugin install phantom@konariren-phantom
+```
+
+Restart Claude Code, then check the four skills with `/plugin` → phantom.
+
+## The four skills
+
+| Skill | From | Job | Result |
+|---|---|---|---|
+| `product-brainstorming` | Anthropic, Apache 2.0 | explores the problem and 5–7 solutions, helps pick one | one direction |
+| `grilling` | Matt Pocock, MIT | numbered question rounds with recommended answers until every decision is made | agreed decisions |
+| `idea-to-flow` | konariren | turns the decisions into a brief and a flowchart of screens with codes | `features/<feature>/brief.md` and a FigJam board |
+| `phantom-ui` | konariren | builds the screens from the brief and the flowchart in the Phantom Thieves style | Figma sections for mobile and web |
+
+The screen code (lane letter + step, e.g. F1, F2) is the shared key: the same in the brief, the flowchart and the Figma frame names.
+
+## Run the whole path
+
+In your product folder, in one Claude Code chat:
+
+1. `Let's brainstorm <feature> for the Phantom Thieves shop.`
+2. `Grill me on this direction.`
+3. `Turn our decisions into a brief and a flowchart. Feature: <feature>.`
+4. `Build the mobile and web screens from features/<feature>/brief.md and the FigJam flowchart. File: <Figma link>.`
+
+## Layout
+
+```
+.claude-plugin/marketplace.json
+plugins/phantom/
+├── .claude-plugin/plugin.json        # version 1.1.0
+└── skills/
+    ├── product-brainstorming/        # SKILL.md + LICENSE (unchanged)
+    ├── grilling/                     # SKILL.md + agents/ + LICENSE (unchanged)
+    ├── idea-to-flow/                 # SKILL.md + references/brief-template.md, flow-rules.md
+    └── phantom-ui/                   # SKILL.md, assets/, references/, scripts/
+```
 
 ## Licences and rights
 
-The two bundled skills keep their own licences (see their `LICENSE` files). The fonts, mask logo and character art imitate Atlus's Persona 5 and are fan material for a personal project; keep the repository private, or get the rights before publishing them.
+product-brainstorming and grilling keep their own licences (see their `LICENSE` files) and are not modified. The fonts, mask logo and character art in phantom-ui imitate Atlus's Persona 5 and are fan material for a student project; keep the repository private, or get the rights before publishing them.

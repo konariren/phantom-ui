@@ -74,10 +74,11 @@ Inline everything: CSS, JS, fonts and images as base64 data URIs (resize images 
 
 ## From idea to screens (multi-screen work)
 For anything bigger than one or two screens, settle the flow before designing. The design step builds only what the brief and the flowchart contain.
-0. **Idea and decisions** (new products or features): read and follow `references/bundled-skills/product-brainstorming/product-brainstorming.md`, then `references/bundled-skills/grilling/grilling.md` (bundled unchanged with their licences). Skip what the user has already decided.
-1. **Idea to flow**: write a brief (`references/brief-template.md`) and a FigJam flowchart, following `references/idea-to-flow.md`. Show the screen list and wait for an OK first.
+This skill is the last step of the Phantom plugin: **product-brainstorming → grilling → idea-to-flow → phantom-ui**.
+0. **Idea and decisions** (new features): the `product-brainstorming` skill, then the `grilling` skill. Skip what the user has already decided.
+1. **Idea to flow**: the `idea-to-flow` skill writes `features/<feature>/brief.md` and the FigJam flowchart. Don't build from a feature name alone: no brief or flowchart means run idea-to-flow first.
 2. **Screen codes**: lane letter + step (A Onboarding and account, B Shop and checkout, C Virtual try-on, D Profile, account and privacy, E Global). The same code goes in the brief, the flowchart, the frame name `<Area> / <code> · <name> · desktop|phone` and the label above each frame. The current 41 screens, sample data and flow decisions are in `references/screens.md`.
-3. **Flow to design**: build the frames in Figma with `scripts/figma/` and follow `references/figma-workflow.md`: sections per lane, "code · name / When:" label groups, red flow arrows that never cross a screen, outlined p5hatty text, a clickable prototype with `signedIn` / `resetFlow` variables, and the Components page.
+3. **Flow to design** (this skill): read `features/<feature>/brief.md` and the FigJam board linked in it (`get_figjam`), then build the frames in Figma with `scripts/figma/` and follow `references/figma-workflow.md`: sections per lane, "code · name / When:" label groups, red flow arrows that never cross a screen, outlined p5hatty text, a clickable prototype with `signedIn` / `resetFlow` variables, and the Components page.
 4. **Keep everything in step**: a new screen gets a code, a brief row, a flowchart node and a frame before it is designed. After any change, update the brief, the FigJam board, the Presentation flow map and the frames together.
 
 Flow rules for this shop: onboarding leads straight into the try-on; sign-up only when saving a look, opening the profile, after a guest order or from the menu; guest checkout allowed; every error screen offers one way back; one set of sample data everywhere.
