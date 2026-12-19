@@ -8,7 +8,7 @@ body{height:auto}
 .m-top .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 9px);transform:translateX(-50%);height:42px}
 .m-top button,.m-top a{background:none;border:0;padding:0;cursor:pointer;display:block}
 .m-top img.i{height:38px;display:block}
-.m-top .btn-chip{padding:.35em .9em;font-size:1rem}
+.m-top .btn-chip{background:#C94A4A;color:#000;border-radius:8px;padding:.35em .9em;font-size:1rem}   /* must beat .m-top a (background:none) */
 .m a{color:inherit;text-decoration:none}
 .m button:focus-visible,.m a:focus-visible,.m input:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
 .drawer{position:fixed;inset:0;z-index:100;width:100%;max-width:430px;margin:0 auto;background:#000;padding:calc(env(safe-area-inset-top,0px) + 86px) 26px 40px;display:flex;flex-direction:column;gap:30px;align-items:flex-start}

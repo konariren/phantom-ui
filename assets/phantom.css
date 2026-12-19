@@ -9,6 +9,7 @@
   --slant:-4deg;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}   /* author display rules (flex/grid) must never un-hide [hidden] */
 html,body{margin:0;height:100%;background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:400}
 .stage{position:relative;width:100%;min-height:100vh;overflow:hidden}
 
@@ -22,6 +23,7 @@ html,body{margin:0;height:100%;background:var(--black);color:var(--white);font-f
 .p5-red{--halo:var(--red);--fill:#000;--ink-c:var(--red)}
 .p5-redhalo{--halo:var(--red)}
 .btn .p5::before{display:none}   /* no halo inside buttons */
+.btn [data-ransom]{font-size:1.6em}   /* button titles scale with the button, not the page (mobile.css overrides for .m) */
 [data-ransom]{font-size:clamp(28px,5vw,72px)}
 /* The Menu font has NO $ & @ * + / curly-apostrophe etc. - keep those out of titles (use straight ' only). */
 
