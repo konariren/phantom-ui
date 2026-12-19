@@ -16,6 +16,8 @@ Before building, read `features/<feature>/brief.md` and the FigJam flowchart lin
 - Main path left to right in one row; branches in the row below, under the screen they start from.
 - Above each frame, a label **group** (not a frame, or Figma prints the layer name on the canvas): Inter Bold white `code · name` (40 px desktop / 18 px phone) and Inter Regular grey `When: <user action>` (26 / 13 px). Its bottom sits 22 px (desktop) or 14 px (phone) above the frame. Width 1100 desktop, frame width on phone.
 - If a label grows, move it up so it never touches the frame.
+- **Note under every screen**: an instance of the `Note` component (Components page, `Size=Desktop` 600 px wide / `Size=Phone` 390 px), text property `Text`. 32 px (desktop) or 16 px (phone) below the frame, left-aligned with it. One or two sentences: what matters on this screen and why, naming the UX law or WCAG 2.2 rule behind it when there is one (Hick's law, Fitts's law, Jakob's law, law of common region, Doherty threshold; WCAG 1.4.3 contrast, 2.5.8 target size, 3.3.1 error identification, 3.3.3 error suggestion, 3.3.7 redundant entry, 3.3.8 accessible authentication). Never an open question: those stay in the brief.
+- A note must not touch an arrow: if one runs down from the frame, shrink the note into the widest free gap under the frame (phone minimum about 120 px wide).
 
 ## 3. Fonts: outline p5hatty text
 The design fonts are not available to the Figma agent unless the user uploads them to their Figma account (avatar > Settings > Account > Your uploaded fonts). Without that, text in p5hatty renders in a fallback font. Arial is missing too; use Arimo for field values in new components.
@@ -29,7 +31,7 @@ Outline workflow:
 6. When the fonts are installed, the hidden text nodes can be shown again and the vectors deleted.
 
 ## 4. Flow arrows on the canvas
-`figma.createConnector` isn't available in design files. Draw arrows as vectors with `setVectorNetworkAsync` (last vertex `strokeCap: "ARROW_EQUILATERAL"`), red `#FF0000`, 14 px desktop / 7 px phone, appended inside the section. Labels: Inter Bold white 34 / 20 px; for horizontal arrows a centred text box 200 / 160 px wide sitting just above the line. (Alternative from the tutorial: paste one FigJam connector into the file once and clone it.)
+**Clone the arrows from FigJam**: follow `references/arrows.md` (a connector pasted once from the FigJam board onto a `_service` page, cloned per transition). Fallback, when no connector is in the file: draw arrows as vectors with `setVectorNetworkAsync` (last vertex `strokeCap: "ARROW_EQUILATERAL"`), red `#FF0000`, 14 px desktop / 7 px phone, appended inside the section. Labels: Inter Bold white 34 / 20 px; for horizontal arrows a centred text box 200 / 160 px wide sitting just above the line. 
 - Horizontal: from a frame's right edge +21 to the next frame's left edge −21, at y = frame top + 378 (desktop) / +354 (phone).
 - To another row: elbow paths in the gaps between rows or columns; on phone, enter a frame from the side, because labels span the full frame width.
 - Never route an arrow across a screen. Crossing another arrow is acceptable.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 · 2026-12-19
+- Note under every screen: `Note` component (Desktop / Phone), placement and wording rules with UX laws and WCAG 2.2.
+- Flow arrows cloned from a FigJam connector (`references/arrows.md`), vectors only as a fallback.
+
 ## 1.1.0 · 2026-12-19
 - The repository is now the **phantom** Claude Code plugin with four skills: product-brainstorming (Anthropic, Apache 2.0), grilling (Matt Pocock, MIT), idea-to-flow and phantom-ui.
 - idea-to-flow is its own skill: writes features/<feature>/brief.md and the FigJam flowchart; new features get lane F onward.

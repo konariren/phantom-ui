@@ -46,7 +46,7 @@ In your product folder, in one Claude Code chat:
 ```
 .claude-plugin/marketplace.json
 plugins/phantom/
-├── .claude-plugin/plugin.json        # version 1.1.0
+├── .claude-plugin/plugin.json        # version 1.2.0
 └── skills/
     ├── product-brainstorming/        # SKILL.md + LICENSE (unchanged)
     ├── grilling/                     # SKILL.md + agents/ + LICENSE (unchanged)
